@@ -1,0 +1,72 @@
+@use "@/shared/styles/mixins" as mixins;
+
+.layout {
+  @include mixins.viewport-height;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-inline-size: 0;
+  max-block-size: 40dvh;
+  border-block-end: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar);
+  color: var(--sidebar-foreground);
+}
+
+.sidebarHeader {
+  padding: 1.25rem 1.5rem;
+  border-block-end: 1px solid var(--sidebar-border);
+}
+
+.chatList {
+  @include mixins.scroll-area;
+  padding: 1rem 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.conversation {
+  @include mixins.scroll-area;
+  @include mixins.center-content;
+  padding: 1.5rem;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  @include mixins.center-content;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@include mixins.media-up(48rem) {
+  .layout {
+    grid-template-columns: clamp(16rem, 27vw, 22rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    max-block-size: none;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--sidebar-border);
+  }
+}

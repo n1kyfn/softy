@@ -1,0 +1,22 @@
+@mixin media-up($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin viewport-height {
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+@mixin scroll-area {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@mixin center-content {
+  display: grid;
+  place-items: center;
+}
