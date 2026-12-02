@@ -1,0 +1,7 @@
+.layout {
+  @include center-content;
+  @include viewport-height(min-block-size);
+
+  padding: clamp(1rem, 5vw, 2.5rem);
+  background-color: var(--muted);
+}

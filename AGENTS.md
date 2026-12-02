@@ -1,31 +1,27 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+Frontend мессенджера softy. Как ориентиры используйте `ALABUGA/CAREER.START/frontend` для FSD и маршрутов, `RAMS/frontend-predev` для форм, обработки ошибок и API.
 
-This frontend uses React, TypeScript, and Vite. `src/main.tsx` mounts the app defined in `src/app/app.tsx`. Keep app-wide setup under `src/app/`, with routing and route loaders in `router/` and providers in `providers/`. Put screen entry points in `src/pages/<route>/index.tsx`, following folders such as `login` and `not-found`. Store static assets such as `favicon.svg` in `public/`.
+## Архитектура и код
 
-## Build, Test, and Development Commands
+- Направляйте импорты вниз по `app → pages → widgets → features → entities → shared`. Обращайтесь к соседнему слою через публичный API слайса. Внутри слайса используйте относительные импорты.
+- Провайдеры размещайте в `App`, раскладку — в layouts, защиту и границы ошибок — в роутере. Экран экспортируйте как `Component` для lazy-маршрута. Сценарии пользователя держите в `features`, предметные данные — в `entities`, общую инфраструктуру — в `shared`.
+- Пишите именованные функции как `const name = () => …`. Используйте PascalCase для компонентов, camelCase для функций и kebab-case для файлов. Проверяйте карты и структуры через `satisfies`. Используйте методы массивов и запросы без `AbortSignal`.
+- Вычисляйте производные данные при рендере. Эффекты оставляйте для таймеров, DOM и внешних подписок. Выделяйте модуль или хук для отдельной ответственности либо повторяющегося поведения.
 
-Run these commands from the frontend directory.
+## Данные и транспорт
 
-- `pnpm install` installs dependencies using `pnpm-lock.yaml`.
-- `pnpm dev` starts the Vite development server on port 3000 by default.
-- `pnpm lint` runs Oxlint with the rules in `.oxlintrc.json`.
-- `pnpm build` runs the TypeScript build checks and writes the production bundle to `dist/`.
-- `pnpm preview` serves the production bundle locally after a build.
+- TanStack Query хранит серверные данные, пагинацию и статусы мутаций. Zustand используйте для общего клиентского состояния, когда локального состояния или URL недостаточно.
+- Обновляйте `shared/api/generated` командой `pnpm api` из OpenAPI бэкенда на порту 8001. Контракт меняйте в FastAPI или настройках Orval. Коды ответов берите из `responseStatuses`.
+- Socket.IO подключайте при входе в layout чата. Событие обновляет кеш, HTTP возвращает авторитетные данные. На переподключении обновляйте список и историю. Очищайте подписки при размонтировании. Draft и контекст Ollama отправляйте только на backend.
 
-## Coding Style & Naming Conventions
+## Формы и стили
 
-Use two-space indentation. Match the application source's double quotes and semicolons. Use PascalCase for React component names, camelCase for functions and variables, and kebab-case for multiword route folders. Use `.tsx` for files that contain JSX and `.ts` for other TypeScript modules.
+- Используйте React Hook Form и Zod. Для одного поля используйте `register`, для нескольких — `Controller`. Показывайте ошибку поля рядом с ним, общую — рядом с действием. Статус отправки берите из формы или мутации.
+- Используйте shadcn/ui, Lucide и соседний `styles.module.scss`. Vite подключает миксины автоматически. Переиспользуйте `flex`, `viewport-height`, `scroll-area` и токены темы. Tailwind оставляйте для shadcn/ui.
 
-## Testing Guidelines
+## Навыки и проверка
 
-Automated tests and coverage thresholds are currently unconfigured. Run `pnpm lint` and `pnpm build` before submitting changes. For user-facing changes, run `pnpm dev`, exercise the affected behavior in the browser, and record the verification steps in the pull request.
-
-## Commits & Pull Requests
-
-Git history is unavailable in this checkout. Use short, imperative commit subjects such as `Add login form`. In the pull request, summarize the change, describe how it was verified, link the related issue when available, and attach screenshots for visible UI changes.
-
-## Local Configuration
-
-Keep local settings in the ignored `.env` file. `src/vite-env.d.ts` declares `APP_API_URL` for the backend base URL. Vite exposes `APP_` variables to frontend code, so put only public settings under that prefix.
+- `$ai-messenger-frontend` описывает FSD и кеш чатов, `$ai-messenger-auth` — авторизацию и ошибки форм, `$ai-messenger-styles` — адаптивную вёрстку.
+- Запускайте `pnpm lint`, `pnpm exec tsc -b` и `pnpm build`. Для чата проверяйте две сессии, историю, переподключение и недоступность Ollama. Форматы тестов — `*.test.ts(x)` для Vitest и `*.spec.ts` для Playwright.
+- Пишите короткие заголовки коммитов с глаголом. В PR укажите изменение, проверку и скриншоты для интерфейса.

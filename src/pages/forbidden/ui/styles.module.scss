@@ -1,0 +1,10 @@
+.page {
+  @include page-wrapper(26rem, 4rem);
+}
+
+.page a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--primary);
+  text-decoration: underline;
+}

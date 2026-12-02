@@ -1,0 +1,46 @@
+.form {
+  @include flex(stretch, flex-start, 0.75rem, column);
+}
+
+.search {
+  position: relative;
+
+  svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.625rem;
+    color: var(--muted-foreground);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  input {
+    padding-inline-start: 2rem;
+  }
+}
+
+.results {
+  @include scroll-area;
+
+  max-block-size: min(12rem, 26dvh);
+  padding: 0.125rem;
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius);
+  background-color: var(--background);
+}
+
+.result {
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-block: 0.25rem;
+}
+
+.feedback {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.searchError {
+  @include flex(flex-start, flex-start, 0.25rem, column);
+}

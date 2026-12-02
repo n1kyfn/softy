@@ -1,0 +1,3 @@
+interface:
+  display_name: "softy Styles"
+  short_description: "SCSS-модули, миксины и адаптивная вёрстка"

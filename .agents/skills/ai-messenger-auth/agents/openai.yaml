@@ -1,0 +1,3 @@
+interface:
+  display_name: "softy Auth"
+  short_description: "Формы, сессия, API и права доступа"
