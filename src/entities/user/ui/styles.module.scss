@@ -1,0 +1,25 @@
+.identity {
+  @include flex(center, flex-start, 0.625rem);
+
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.labels {
+  @include flex(stretch, flex-start, 0.125rem, column);
+
+  min-inline-size: 0;
+}
+
+.name,
+.nickname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nickname {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+}

@@ -1,0 +1,4 @@
+.page {
+  @include page-wrapper(26rem, 4rem);
+  @include flex(flex-start, flex-start, 1rem, column);
+}

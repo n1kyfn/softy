@@ -1,0 +1,33 @@
+.layout {
+  --chat-accent: oklch(0.62 0.145 254);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.detail {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+@media (width < 48rem) {
+  .layout[data-view="detail"] .sidebar,
+  .layout[data-view="list"] .detail {
+    display: none;
+  }
+}
+
+@include media-up(48rem) {
+  .layout {
+    grid-template-columns: clamp(16rem, 27vw, 22rem) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    border-inline-end: 1px solid var(--sidebar-border);
+  }
+}

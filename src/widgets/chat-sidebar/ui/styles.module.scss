@@ -1,0 +1,86 @@
+.sidebar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-block-size: 0;
+  min-inline-size: 0;
+  background-color: var(--sidebar);
+  color: var(--sidebar-foreground);
+}
+
+.header {
+  @include flex(stretch, flex-start, 0.75rem, column);
+
+  padding: 1.25rem 1.5rem;
+  border-block-end: 1px solid var(--sidebar-border);
+}
+
+.toolbar {
+  @include flex(center, space-between, 0.75rem);
+}
+
+.title {
+  @include flex(center, flex-start, 0.5rem);
+
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  svg {
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0.375rem;
+    border-radius: var(--radius);
+    background-color: color-mix(in oklab, var(--chat-accent) 13%, var(--sidebar));
+    color: color-mix(in oklab, var(--chat-accent) 72%, var(--sidebar-foreground));
+  }
+}
+
+.chatList {
+  @include scroll-area;
+  @include flex(stretch, flex-start, 0.375rem, column);
+
+  padding: 1rem 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.loading {
+  @include flex(center, flex-start, 0.5rem);
+}
+
+.spinner {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.chatLink {
+  display: block;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--sidebar-foreground);
+
+  &[aria-current="page"] {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+    font-weight: 600;
+  }
+
+  @include hover {
+    background: var(--sidebar-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sidebar-ring);
+  }
+}
+
+.feedback {
+  @include flex(flex-start, flex-start, 0.5rem, column);
+}

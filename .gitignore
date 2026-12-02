@@ -20,7 +20,10 @@ _bmad/*
 _bmad-output/*
 
 # agents
-.agents
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/ai-messenger-*/
 skills-lock.json
 
 # Editor directories and files

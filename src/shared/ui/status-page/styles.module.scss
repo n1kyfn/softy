@@ -1,0 +1,97 @@
+.page {
+  @include center-content;
+  @include viewport-height(min-block-size);
+
+  padding-block: clamp(2rem, 7vw, 5rem);
+}
+
+.layout {
+  @include page-wrapper(66rem);
+
+  display: grid;
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+
+  @include screen-not-mobile {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+}
+
+.content {
+  @include flex(flex-start, center, 1rem, column);
+}
+
+.code {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.description {
+  max-inline-size: 35ch;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.action {
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  margin-block-start: 0.25rem;
+
+  @include hover {
+    .arrow {
+      transform: translateX(0.125rem);
+    }
+  }
+}
+
+.arrow {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 160ms ease-out;
+  }
+}
+
+.illustration {
+  --illustration-tint: #a4baff;
+
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in oklab, var(--illustration-tint) 26%, var(--muted)),
+    var(--muted) 78%
+  );
+
+  &[data-status="404"] {
+    --illustration-tint: #8edbc4;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    inline-size: 91%;
+    block-size: 91%;
+    margin: auto;
+    object-fit: contain;
+  }
+
+  @include screen-mobile {
+    grid-row: 1;
+    aspect-ratio: 1.55;
+  }
+}

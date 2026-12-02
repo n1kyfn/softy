@@ -1,12 +1,54 @@
+@mixin flex(
+  $align-items: flex-start,
+  $justify-content: flex-start,
+  $gap: 0,
+  $direction: row,
+  $wrap: nowrap
+) {
+  display: flex;
+  align-items: $align-items;
+  justify-content: $justify-content;
+  flex-flow: $direction $wrap;
+  gap: $gap;
+}
+
+$mobile-breakpoint: 40rem;
+
+@mixin screen-mobile {
+  @media (width <= $mobile-breakpoint) {
+    @content;
+  }
+}
+
+@mixin screen-not-mobile {
+  @media (width > $mobile-breakpoint) {
+    @content;
+  }
+}
+
+@mixin page-wrapper($max-width, $margin-block: 0) {
+  inline-size: min(100% - 2rem, $max-width);
+  margin-block: $margin-block;
+  margin-inline: auto;
+}
+
+@mixin hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
 @mixin media-up($breakpoint) {
   @media (min-width: $breakpoint) {
     @content;
   }
 }
 
-@mixin viewport-height {
-  block-size: 100vh;
-  block-size: 100dvh;
+@mixin viewport-height($property: block-size) {
+  #{$property}: 100vh;
+  #{$property}: 100dvh;
 }
 
 @mixin scroll-area {

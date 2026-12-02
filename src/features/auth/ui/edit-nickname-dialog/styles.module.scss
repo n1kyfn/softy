@@ -1,0 +1,10 @@
+.identity {
+  @include flex(center, flex-start, 0.625rem);
+
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.form {
+  @include flex(stretch, flex-start, 0.875rem, column);
+}

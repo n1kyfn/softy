@@ -17,7 +17,7 @@ export default defineConfig({
           name: "customInstance",
         },
         query: {
-          signal: true,
+          signal: false,
         },
       },
     },

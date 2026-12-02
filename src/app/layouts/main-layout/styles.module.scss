@@ -1,0 +1,7 @@
+.layout {
+  @include viewport-height;
+
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-inline-size: 0;
+}
